@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Classic Chess — NightBoard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./chess.css" />
+  </head>
+  <body>
+    <main class="chess-workspace" aria-label="Chess Game Workspace">
+      <!-- Board Stage -->
+      <section class="board-column" aria-label="Chessboard">
+        <!-- Top Player Bar -->
+        <div class="player-bar" id="top-player-bar">
+          <div class="player-identity">
+            <span class="player-swatch" id="top-player-swatch" aria-hidden="true"></span>
+            <span class="player-name" id="top-player-name">Black</span>
+            <span class="player-state" id="top-player-state"></span>
+          </div>
+          <div class="player-captures">
+            <div class="captured-list" id="top-captured" aria-label="Captured pieces"></div>
+            <span class="material-diff" id="top-material"></span>
+          </div>
+        </div>
+
+        <!-- 8x8 Board Container -->
+        <div class="board-frame">
+          <div
+            class="chessboard"
+            id="chessboard"
+            role="grid"
+            aria-label="8 by 8 chessboard"
+          ></div>
+
+          <!-- Pawn Promotion Modal -->
+          <div
+            class="board-overlay hidden"
+            id="promotion-overlay"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="promotion-title"
+          >
+            <div class="overlay-card">
+              <h2 class="overlay-title" id="promotion-title">Promote Pawn</h2>
+              <p class="overlay-subtitle">Choose a piece for promotion</p>
+              <div class="promotion-choices" id="promotion-choices"></div>
+            </div>
+          </div>
+
+          <!-- Game Over Modal -->
+          <div
+            class="board-overlay hidden"
+            id="gameover-overlay"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="gameover-title"
+          >
+            <div class="overlay-card">
+              <p class="overlay-kicker" id="gameover-kicker">Match Complete</p>
+              <h2 class="overlay-title" id="gameover-title">Checkmate</h2>
+              <p class="overlay-subtitle" id="gameover-subtitle">White wins</p>
+              <div class="overlay-actions">
+                <button type="button" class="btn btn-primary" id="overlay-play-again">
+                  Play Again
+                </button>
+                <button type="button" class="btn btn-secondary" id="overlay-review-board">
+                  Review Board
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Player Bar -->
+        <div class="player-bar" id="bottom-player-bar">
+          <div class="player-identity">
+            <span class="player-swatch" id="bottom-player-swatch" aria-hidden="true"></span>
+            <span class="player-name" id="bottom-player-name">White</span>
+            <span class="player-state" id="bottom-player-state"></span>
+          </div>
+          <div class="player-captures">
+            <div class="captured-list" id="bottom-captured" aria-label="Captured pieces"></div>
+            <span class="material-diff" id="bottom-material"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Move History & Opponent Controls Sidebar -->
+      <aside class="tracker-column" aria-label="Match Setup and Move History">
+        <div class="tracker-header">
+          <div class="tracker-title-row">
+            <h1 class="tracker-title">Move History</h1>
+            <span class="ply-counter" id="ply-counter">0 moves</span>
+          </div>
+          <p class="game-status-text" id="game-status-text">White to move</p>
+        </div>
+
+        <!-- Opponent & Level Configuration -->
+        <div class="match-setup" aria-label="Opponent settings">
+          <div class="mode-segmented" role="group" aria-label="Game mode">
+            <button type="button" class="mode-btn active" id="mode-bot">
+              vs Computer
+            </button>
+            <button type="button" class="mode-btn" id="mode-local">
+              2 Players
+            </button>
+          </div>
+
+          <div class="bot-settings" id="bot-settings">
+            <select
+              id="select-bot-level"
+              class="setup-select level-select"
+              aria-label="Computer difficulty level"
+            >
+              <option value="1">Level 1 · 100 Elo (Novice)</option>
+              <option value="2">Level 2 · 350 Elo (Beginner)</option>
+              <option value="3">Level 3 · 650 Elo (Casual)</option>
+              <option value="4">Level 4 · 950 Elo (Club Novice)</option>
+              <option value="5">Level 5 · 1250 Elo (Intermediate)</option>
+              <option value="6">Level 6 · 1550 Elo (Club Player)</option>
+              <option value="7">Level 7 · 1850 Elo (Advanced)</option>
+              <option value="8">Level 8 · 2150 Elo (Expert)</option>
+              <option value="9">Level 9 · 2450 Elo (Intl. Master)</option>
+              <option value="10">Level 10 · Grandmaster (2750+)</option>
+            </select>
+
+            <select
+              id="select-human-color"
+              class="setup-select color-select"
+              aria-label="Choose your color"
+            >
+              <option value="w">White</option>
+              <option value="b">Black</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Primary Controls -->
+        <div class="controls-bar" role="toolbar" aria-label="Game controls">
+          <button type="button" class="btn btn-secondary" id="btn-new-game" title="Start a new game">
+            New Game
+          </button>
+          <button type="button" class="btn btn-secondary" id="btn-undo" title="Undo last move">
+            Undo
+          </button>
+          <button type="button" class="btn btn-secondary" id="btn-flip" title="Flip board orientation">
+            Flip
+          </button>
+          <button type="button" class="btn btn-secondary" id="btn-sound" title="Toggle move sound">
+            Sound: On
+          </button>
+        </div>
+
+        <!-- Move History Table -->
+        <div class="history-scroll" id="history-scroll">
+          <div class="history-empty" id="history-empty">
+            <p class="empty-title">No moves played yet</p>
+            <p class="empty-desc" id="history-empty-desc">
+              Select a white piece on the board to begin the match.
+            </p>
+          </div>
+          <table class="history-table hidden" id="history-table">
+            <thead>
+              <tr>
+                <th scope="col" class="col-num">#</th>
+                <th scope="col" class="col-move">White</th>
+                <th scope="col" class="col-move">Black</th>
+              </tr>
+            </thead>
+            <tbody id="history-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- Replay & History Navigation -->
+        <div class="replay-bar" aria-label="Move history navigation">
+          <div class="replay-buttons">
+            <button type="button" class="icon-btn" id="nav-first" title="First position" aria-label="First position">
+              |&lt;
+            </button>
+            <button type="button" class="icon-btn" id="nav-prev" title="Previous move" aria-label="Previous move">
+              &lt;
+            </button>
+            <button type="button" class="icon-btn" id="nav-next" title="Next move" aria-label="Next move">
+              &gt;
+            </button>
+            <button type="button" class="icon-btn" id="nav-last" title="Latest position" aria-label="Latest position">
+              &gt;|
+            </button>
+          </div>
+          <button type="button" class="btn-live hidden" id="btn-return-live">
+            Return to Live
+          </button>
+        </div>
+
+        <!-- Footer Utilities -->
+        <div class="tracker-footer">
+          <span class="footer-note" id="history-view-note">Live board</span>
+          <button type="button" class="btn btn-ghost" id="btn-copy-pgn">
+            Copy PGN
+          </button>
+        </div>
+      </aside>
+    </main>
+
+    <script src="./engine.js" defer></script>
+    <script src="./chess.js" defer></script>
+  </body>
+</html>

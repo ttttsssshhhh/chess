@@ -1,0 +1,6 @@
+{
+  "name": "NightBoard",
+  "description": "Clean dark-mode unblocked chess portal with iframe game loading and interactive move history tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

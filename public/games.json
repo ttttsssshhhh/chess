@@ -1,0 +1,12 @@
+{
+  "games": [
+    {
+      "id": "classic-chess",
+      "title": "Classic Chess",
+      "category": "Board Strategy",
+      "players": "vs Computer (100–2750+ Elo) · 2 Players",
+      "description": "Full-rules chess against 10 computer levels (100 Elo Novice to Grandmaster) or local pass-and-play, complete with algebraic move history tracking.",
+      "iframe": "<iframe src=\"/games/chess/index.html\" title=\"Classic Chess\" loading=\"eager\" allowfullscreen></iframe>"
+    }
+  ]
+}
