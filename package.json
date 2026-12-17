@@ -8,7 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
-    "lint": "node --check vite.config.js public/games/chess/chess.js public/games/chess/engine.js && esbuild src/main.jsx --bundle --platform=browser --loader:.css=empty --external:react --external:react-dom --external:lucide-react --external:react-dom/client --outfile=/dev/null"
+    "lint": "node --check vite.config.js src/main.js public/games/chess/chess.js public/games/chess/engine.js"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

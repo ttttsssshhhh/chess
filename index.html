@@ -4,9 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>NightBoard — Unblocked Chess</title>
-    <meta name="description" content="Clean dark-mode unblocked chess portal with iframe game loading and interactive move history tracking." />
+    <meta
+      name="description"
+      content="Clean dark-mode unblocked chess portal with iframe game loading and interactive move history tracking."
+    />
     <meta property="og:title" content="NightBoard — Unblocked Chess" />
-    <meta property="og:description" content="Clean dark-mode unblocked chess portal with iframe game loading and interactive move history tracking." />
+    <meta
+      property="og:description"
+      content="Clean dark-mode unblocked chess portal with iframe game loading and interactive move history tracking."
+    />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,10 +21,155 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="./src/portal.css" />
   </head>
-  <body class="bg-[#0D0F12] text-[#E6E9EF] antialiased selection:bg-[#D4A359]/30 selection:text-white">
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#play" class="brand-wordmark">NightBoard</a>
+
+        <nav aria-label="Primary navigation" class="site-nav">
+          <a href="#play" class="nav-link">Play Chess</a>
+          <a href="#library" class="nav-link">Game Library</a>
+          <a href="#rules" class="nav-link">Chess Rules</a>
+          <a href="#shortcuts" class="nav-link">Controls</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" id="btn-fullscreen" class="btn btn-primary" disabled>
+            Fullscreen
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container site-main">
+      <section id="play" aria-label="Active chess game">
+        <div class="stage-header">
+          <div>
+            <h1 id="stage-title" class="stage-title">Classic Chess</h1>
+            <div id="stage-meta" class="stage-meta">
+              <span>Board Strategy</span>
+              <span aria-hidden="true">·</span>
+              <span>vs Computer (100–2750+ Elo) · 2 Players</span>
+            </div>
+          </div>
+
+          <button type="button" id="btn-reload" class="btn btn-secondary" disabled>
+            <svg
+              class="btn-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path>
+              <path d="M21 3v5h-5"></path>
+            </svg>
+            <span>Reload Frame</span>
+          </button>
+        </div>
+
+        <div id="stage-container" class="stage-frame-box">
+          <div class="stage-placeholder">Loading chess board from games.json...</div>
+        </div>
+      </section>
+
+      <section id="library" class="content-section">
+        <div class="section-header-row">
+          <div>
+            <h2 class="section-title">Game Library</h2>
+            <p class="section-subtitle">
+              Loaded directly from <span class="font-mono inline-code">games.json</span> using embedded iframe definitions.
+            </p>
+          </div>
+          <button type="button" id="btn-toggle-json" class="btn btn-muted">
+            View JSON Entry
+          </button>
+        </div>
+
+        <div id="library-grid" class="library-grid"></div>
+        <pre id="json-preview" class="json-preview font-mono hidden"></pre>
+      </section>
+
+      <section id="rules" class="content-section">
+        <h2 class="section-title">Chess Rules &amp; Move Notation</h2>
+        <p class="section-subtitle">
+          Every move is validated according to standard FIDE rules and recorded in algebraic notation inside the Move History Tracker.
+        </p>
+
+        <div class="rules-grid">
+          <div>
+            <h3 class="rule-heading">Special Moves</h3>
+            <p class="rule-copy">
+              Castling (<span class="font-mono inline-code">O-O</span> and
+              <span class="font-mono inline-code">O-O-O</span>) is legal when neither the king nor rook has moved and no intermediate square is under attack. En passant captures and pawn promotion (<span class="font-mono inline-code">=Q</span>) are automatically prompted.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="rule-heading">Algebraic Notation</h3>
+            <p class="rule-copy">
+              Moves record piece initials (<span class="font-mono inline-code">N, B, R, Q, K</span>), captures (<span class="font-mono inline-code">x</span>), disambiguation when two identical pieces share a target square, check (<span class="font-mono inline-code">+</span>), and checkmate (<span class="font-mono inline-code">#</span>).
+            </p>
+          </div>
+
+          <div>
+            <h3 class="rule-heading">Draws &amp; Replay</h3>
+            <p class="rule-copy">
+              Games automatically detect stalemate, threefold repetition, insufficient material, and the fifty-move rule. Click any move in the Move History table to inspect the board at that exact turn.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="shortcuts" class="content-section">
+        <h2 class="section-title">Controls &amp; Keyboard Shortcuts</h2>
+        <div class="table-wrap">
+          <table class="shortcuts-table">
+            <thead>
+              <tr>
+                <th>Input</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-mono shortcut-key">Click Piece &amp; Square</td>
+                <td>Select a piece to reveal legal targets, then click a highlighted square to move.</td>
+              </tr>
+              <tr>
+                <td class="font-mono shortcut-key">Click Move Row</td>
+                <td>Jump the board directly to any recorded ply in the Move History Tracker.</td>
+              </tr>
+              <tr>
+                <td class="font-mono shortcut-key">Left / Right Arrow</td>
+                <td>Step backward or forward through move history while the game frame is focused.</td>
+              </tr>
+              <tr>
+                <td class="font-mono shortcut-key">Escape</td>
+                <td>Clear current piece selection or close the pawn promotion prompt.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>NightBoard · Unblocked Classic Chess</span>
+        <div class="footer-links">
+          <a href="#play" class="footer-link">Top</a>
+          <a href="#library" class="footer-link">games.json</a>
+          <a href="#rules" class="footer-link">Rules</a>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./src/main.js"></script>
   </body>
 </html>
-
